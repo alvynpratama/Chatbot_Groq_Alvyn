@@ -1,0 +1,17 @@
+/* src/index.css */
+/* 1. Global Reset untuk HTML dan Body */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100dvh; /* Menggunakan dvh agar aman dari address bar mobile */
+  overflow: hidden; /* Mencegah double scrollbar di body */
+  background: #000000; /* Warna background base hitam pekat */
+}
+
+/* 2. Global Box-sizing untuk keamanan layout */
+* {
+  box-sizing: border-box;
+}

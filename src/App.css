@@ -1,0 +1,323 @@
+/* Import Font Sci-Fi / Modern Technology */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap');
+
+/* =============================================
+   0. GLOBAL RESET & WRAPPER
+   ============================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100vw;
+  min-height: 100vh;
+  overflow: hidden; 
+  background-color: #030000; 
+  color: #ffe0e0;
+}
+
+/* Wrapper Utama (Mengunci Layar) */
+.main-wrapper {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 0;
+  padding: 1.5rem;
+}
+
+/* =============================================
+   1. COMPLEX SYSTEM NETWORK (OUTER BACKGROUND)
+   ============================================= */
+/* Layer 1: Jaring Kompleks (Triangular/Hexagonal Mesh) */
+.cyber-network-mesh {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background-image: 
+    linear-gradient(30deg, rgba(255, 0, 51, 0.15) 1px, transparent 1px),
+    linear-gradient(150deg, rgba(255, 0, 51, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 51, 0.08) 1px, transparent 1px);
+  background-size: 60px 104px;
+  animation: meshDrift 30s linear infinite;
+  z-index: 1;
+}
+
+@keyframes meshDrift {
+  0% { transform: rotate(0deg) translate(0, 0); }
+  100% { transform: rotate(5deg) translate(-120px, -200px); }
+}
+
+/* Layer 2: Titik Data & Listrik (Data Nodes) */
+.cyber-data-nodes {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(3px 3px at 15% 25%, #ff0033, transparent),
+    radial-gradient(4px 4px at 45% 55%, #ff0033, transparent),
+    radial-gradient(2px 2px at 75% 35%, #ff0033, transparent),
+    radial-gradient(3.5px 3.5px at 65% 85%, #ff0033, transparent),
+    radial-gradient(2px 2px at 85% 15%, #ff0033, transparent);
+  background-size: 180px 180px;
+  animation: dataNodesFlow 15s linear infinite, nodePulse 3s ease-in-out infinite alternate;
+  z-index: 2;
+  opacity: 0.8;
+}
+
+@keyframes dataNodesFlow {
+  0% { background-position: 0px 0px; }
+  100% { background-position: 180px 180px; }
+}
+
+/* Efek kilatan listrik pada titik jaringan */
+@keyframes nodePulse {
+  0% { filter: drop-shadow(0 0 2px #ff0033); opacity: 0.4; }
+  100% { filter: drop-shadow(0 0 15px #ff0033) drop-shadow(0 0 5px #fff); opacity: 1; }
+}
+
+/* Layer 3: Vignette (Fokus ke tengah) */
+.cyber-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 30%, #030000 90%);
+  z-index: 3;
+}
+
+/* =============================================
+   2. KEYFRAMES ANIMATION (INNER CHAT)
+   ============================================= */
+@keyframes electricPulse {
+  0% { box-shadow: 0 0 10px rgba(255, 0, 51, 0.2), inset 0 0 10px rgba(255, 0, 51, 0.1); border-color: rgba(255, 0, 51, 0.3); }
+  50% { box-shadow: 0 0 35px rgba(255, 0, 51, 0.6), inset 0 0 20px rgba(204, 0, 0, 0.3); border-color: rgba(255, 0, 51, 0.8); }
+  100% { box-shadow: 0 0 10px rgba(255, 0, 51, 0.2), inset 0 0 10px rgba(255, 0, 51, 0.1); border-color: rgba(255, 0, 51, 0.3); }
+}
+
+@keyframes dataFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes neonFlicker {
+  0%, 100% { text-shadow: 0 0 5px #ff0033, 0 0 10px #ff0033, 0 0 20px #ff0033; }
+  50% { text-shadow: 0 0 2px #ff0033, 0 0 5px #ff0033, 0 0 10px #cc0000; }
+}
+
+@keyframes networkFlow {
+  0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+  100% { background-position: 0 0, 40px 40px, 40px 40px, 56px 56px, 56px 56px; }
+}
+
+/* =============================================
+   3. MAIN APP LAYOUT
+   ============================================= */
+.app {
+  position: relative;
+  z-index: 10; 
+  width: 100%;
+  max-width: 850px;
+  font-family: 'Rajdhani', sans-serif;
+  display: flex;
+  flex-direction: column;
+  height: 88vh; 
+  background: rgba(10, 0, 0, 0.75); 
+  backdrop-filter: blur(8px); /* Blur dikurangi agar jaringan luar lebih terlihat membayang */
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 0, 51, 0.4);
+  border-radius: 16px;
+  overflow: hidden;
+  animation: electricPulse 4s infinite alternate;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 40px rgba(255, 0, 51, 0.15);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(270deg, #0a0000, #220000, #0a0000);
+  background-size: 200% 200%;
+  animation: dataFlow 8s ease infinite;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid rgba(255, 0, 51, 0.4);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 2px;
+  animation: neonFlicker 3s infinite alternate;
+}
+
+.clear-btn {
+  padding: 0.6rem 1.2rem;
+  background: transparent;
+  color: #ff0033;
+  border: 1px solid #ff0033;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255, 0, 51, 0.1) inset;
+}
+
+.clear-btn:hover {
+  background: rgba(255, 0, 51, 0.15);
+  box-shadow: 0 0 15px rgba(255, 0, 51, 0.5) inset, 0 0 15px rgba(255, 0, 51, 0.5);
+}
+
+/* =============================================
+   4. CHAT CONTENT AREA
+   ============================================= */
+.chat-window {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  background-color: transparent; 
+  
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(255, 0, 51, 0.1) 0%, transparent 70%),
+    linear-gradient(rgba(255, 0, 51, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 51, 0.08) 1px, transparent 1px),
+    linear-gradient(45deg, rgba(255, 0, 51, 0.04) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(255, 0, 51, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px, 56px 56px, 56px 56px;
+  animation: networkFlow 15s linear infinite; 
+  
+  scrollbar-width: thin;
+  scrollbar-color: #ff0033 transparent;
+}
+
+.chat-window::-webkit-scrollbar { width: 8px; }
+.chat-window::-webkit-scrollbar-track { background: transparent; }
+.chat-window::-webkit-scrollbar-thumb { background: #ff0033; border-radius: 4px; }
+
+.message {
+  margin-bottom: 1.5rem;
+  padding: 1.2rem 1.5rem;
+  border-radius: 8px;
+  max-width: 80%;
+  line-height: 1.6;
+  font-size: 1.05rem;
+  white-space: pre-wrap;
+  position: relative;
+}
+
+.message.user {
+  background: rgba(30, 0, 0, 0.85);
+  color: #ffe0e0;
+  margin-left: auto;
+  border-right: 3px solid #cc0000;
+  border-bottom-left-radius: 8px;
+  box-shadow: -5px 5px 15px rgba(0, 0, 0, 0.6);
+}
+
+.message.model {
+  background: rgba(255, 0, 51, 0.05);
+  color: #ffffff;
+  border-left: 3px solid #ff0033;
+  border-bottom-right-radius: 8px;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.6), inset 0 0 10px rgba(255, 0, 51, 0.02);
+}
+
+.message.welcome {
+  background: rgba(204, 0, 0, 0.05);
+  border: 1px solid rgba(204, 0, 0, 0.3);
+  border-left: 3px solid #ff0033;
+  color: #ffe0e0;
+  max-width: 100%;
+}
+
+.message p { margin: 0.5rem 0 0; }
+
+/* =============================================
+   5. CHAT INPUT AREA
+   ============================================= */
+.chat-input-container {
+  flex-shrink: 0;
+  border-top: 1px solid rgba(255, 0, 51, 0.2);
+}
+
+.chat-input {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  background: #0a0000;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  background: rgba(10, 0, 0, 0.8);
+  border: 1px solid rgba(255, 0, 51, 0.2);
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-family: 'Rajdhani', sans-serif;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.chat-input input::placeholder { color: rgba(255, 0, 51, 0.4); }
+
+.chat-input input:focus {
+  border-color: #ff0033;
+  box-shadow: 0 0 15px rgba(255, 0, 51, 0.3) inset;
+  background: rgba(20, 0, 0, 0.9);
+}
+
+.chat-input button {
+  padding: 0 2rem;
+  background: rgba(255, 0, 51, 0.1);
+  color: #ff0033;
+  border: 1px solid #ff0033;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.chat-input button:hover:not(:disabled) {
+  background: #ff0033;
+  color: #000000;
+  box-shadow: 0 0 20px rgba(255, 0, 51, 0.6);
+}
+
+.chat-input button:disabled {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.1);
+  cursor: not-allowed;
+}
+
+/* =============================================
+   6. MOBILE RESPONSIVE
+   ============================================= */
+@media (max-width: 768px) {
+  .main-wrapper {
+    padding: 0;
+  }
+  .app {
+    height: 100dvh; 
+    border-radius: 0;
+    border: none;
+  }
+}
