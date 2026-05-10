@@ -16,23 +16,23 @@ function ChatWindow({ messages, isLoading }: ChatWindowProps) {
   
   return ( 
     <div className="chat-window"> 
+      {/* Pesan Selamat Datang (Tanpa Nama Bot) */}
       {messages.length === 0 && ( 
         <div className="message model welcome"> 
-          <strong>{chatbotConfig.botName}:</strong> 
           <p>{chatbotConfig.welcomeMessage}</p> 
         </div> 
       )} 
+      
+      {/* Riwayat Chat (Tanpa Nama Anda/Bot) */}
       {messages.map((msg, i) => ( 
         <div key={i} className={`message ${msg.role}`}> 
-          <strong> 
-            {msg.role === "user" ? "Anda" : chatbotConfig.botName}: 
-          </strong> 
           <p>{msg.content}</p> 
         </div> 
       ))} 
+      
+      {/* Indikator Mengetik (Tanpa Nama Bot) */}
       {isLoading && ( 
         <div className="message model"> 
-          <strong>{chatbotConfig.botName}:</strong> 
           <p>Sedang mengetik...</p> 
         </div> 
       )} 
